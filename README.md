@@ -5,10 +5,10 @@
 
 | 项目 | 当前状态 |
 | --- | --- |
-| 最后构建时间 | **2026-12-14 15:32:29 (UTC+8)** |
-| 拦截规则 | **932,266** 条 + 205 条「域名空间」（连全部子域一起拦） |
-| 允许规则 | **277** 条 + 3 条「域名空间放行」 |
-| 冲突规则（同时被拦又被放行） | 111 条 |
+| 最后构建时间 | **2026-12-15 17:50:48 (UTC+8)** |
+| 拦截规则 | **940,684** 条 + 205 条「域名空间」（连全部子域一起拦） |
+| 允许规则 | **276** 条 + 3 条「域名空间放行」 |
+| 冲突规则（同时被拦又被放行） | 110 条 |
 | 上游来源 | 31 个黑名单源 + 1 个白名单源（明细见下方表格） |
 | 构建方式 | GitHub Actions 自动构建，也可在 Actions 页面手动触发 |
 
@@ -105,14 +105,14 @@ https://gh-proxy.org/https://github.com/Logic769/AdguardHome-Rules/releases/late
 
 | 文件 | 作用 | 条数 | 订阅地址（推荐） |
 | --- | --- | --- | --- |
-| `Black.txt` | **拦截**：广告、追踪、统计、恶意域名 | 932,471 | <https://github.com/Logic769/AdguardHome-Rules/releases/latest/download/Black.txt> |
-| `White.txt` | **允许**：保护名单 + 你自己的白名单，用来纠正误杀 | 280 | <https://github.com/Logic769/AdguardHome-Rules/releases/latest/download/White.txt> |
-| `Conflict.txt` | **冲突**：同时出现在黑名单和白名单里的域名（仅供排查，一般不用订阅） | 111 | <https://github.com/Logic769/AdguardHome-Rules/releases/latest/download/Conflict.txt> |
-| `Black-adblock.txt` | **adblock 版**：与 Black.txt 同源，统一 ABP 语法、无行尾注释，uBlock Origin / AdGuard / mihomo 可直接导入 | 793,826 | <https://github.com/Logic769/AdguardHome-Rules/releases/latest/download/Black-adblock.txt> |
-| `Black-with-sources.txt` | **带上游来源的拦截版**：每条规则附 ` # From: 源A; 源B`（多个上游用分号分隔），用于追溯规则来自哪些上游；体积更大，不建议日常设备直接订阅 | 932,471 | <https://github.com/Logic769/AdguardHome-Rules/releases/latest/download/Black-with-sources.txt> |
-| `Black-domains-cn-final.txt` | **中文源纯域名子集**：给内存受限的路由器（mosdns adblock_set） | 114,924 | <https://github.com/Logic769/AdguardHome-Rules/releases/latest/download/Black-domains-cn-final.txt> |
-| `Black-domains-dedup.txt` | **全量去冗余版**：父域吸收后的纯域名全集，语义等价、体积更小，给内存紧张的路由器 | 793,549 | <https://github.com/Logic769/AdguardHome-Rules/releases/latest/download/Black-domains-dedup.txt> |
-| `Black-domains-small.txt` | **热门域小型版**：从 1 万热门域命中项中筛出，体积小、误杀低，给内存极小的路由器（mosdns adblock_set） | 125,621 | <https://github.com/Logic769/AdguardHome-Rules/releases/latest/download/Black-domains-small.txt> |
+| `Black.txt` | **拦截**：广告、追踪、统计、恶意域名 | 940,889 | <https://github.com/Logic769/AdguardHome-Rules/releases/latest/download/Black.txt> |
+| `White.txt` | **允许**：保护名单 + 你自己的白名单，用来纠正误杀 | 279 | <https://github.com/Logic769/AdguardHome-Rules/releases/latest/download/White.txt> |
+| `Conflict.txt` | **冲突**：同时出现在黑名单和白名单里的域名（仅供排查，一般不用订阅） | 110 | <https://github.com/Logic769/AdguardHome-Rules/releases/latest/download/Conflict.txt> |
+| `Black-adblock.txt` | **adblock 版**：与 Black.txt 同源，统一 ABP 语法、无行尾注释，uBlock Origin / AdGuard / mihomo 可直接导入 | 800,467 | <https://github.com/Logic769/AdguardHome-Rules/releases/latest/download/Black-adblock.txt> |
+| `Black-with-sources.txt` | **带上游来源的拦截版**：每条规则附 ` # From: 源A; 源B`（多个上游用分号分隔），用于追溯规则来自哪些上游；体积更大，不建议日常设备直接订阅 | 940,889 | <https://github.com/Logic769/AdguardHome-Rules/releases/latest/download/Black-with-sources.txt> |
+| `Black-domains-cn-final.txt` | **中文源纯域名子集**：给内存受限的路由器（mosdns adblock_set） | 113,316 | <https://github.com/Logic769/AdguardHome-Rules/releases/latest/download/Black-domains-cn-final.txt> |
+| `Black-domains-dedup.txt` | **全量去冗余版**：父域吸收后的纯域名全集，语义等价、体积更小，给内存紧张的路由器 | 800,191 | <https://github.com/Logic769/AdguardHome-Rules/releases/latest/download/Black-domains-dedup.txt> |
+| `Black-domains-small.txt` | **热门域小型版**：从 1 万热门域命中项中筛出，体积小、误杀低，给内存极小的路由器（mosdns adblock_set） | 126,313 | <https://github.com/Logic769/AdguardHome-Rules/releases/latest/download/Black-domains-small.txt> |
 
 > 推荐地址指向最新 Release（每次构建更新同名文件，永久有效）。
 
@@ -194,30 +194,30 @@ https://gh-proxy.org/https://github.com/Logic769/AdguardHome-Rules/releases/late
 
 | 来源 | 本次贡献条数 | 仓库 / 地址 |
 | --- | --- | --- |
-| 关圣去广告DNS | 628,130（另含 287 条例外） | <https://raw.githubusercontent.com/guandasheng/adguardhome/main/rule/dns.txt> |
-| neodavhost | 248,400 | <https://raw.githubusercontent.com/neodevpro/neodevhost/master/adblocker> |
+| 关圣去广告DNS | 632,383（另含 289 条例外） | <https://raw.githubusercontent.com/guandasheng/adguardhome/main/rule/dns.txt> |
+| neodavhost | 248,832 | <https://raw.githubusercontent.com/neodevpro/neodevhost/master/adblocker> |
 | AdBlock DNS Filters | 241,630（另含 197 条例外） | <https://raw.githubusercontent.com/217heidai/adblockfilters/main/rules/adblockdns.txt> |
-| hagezi Pro | 233,849 | <https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt> |
+| hagezi Pro | 238,352 | <https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt> |
 | Mullvad | 230,271 | <https://raw.githubusercontent.com/mullvad/dns-blocklists/main/output/doh/doh_adblock.txt> |
-| natsuki | 225,020 | <https://raw.githubusercontent.com/Natsuki-Kaede/Natsuki-List/refs/heads/main/adguardhome.txt> |
-| AdRules | 223,973 | <https://raw.githubusercontent.com/Cats-Team/AdRules/main/dns.txt> |
-| adsethost | 216,395 | <https://raw.githubusercontent.com/rentianyu/Ad-set-hosts/master/adguard> |
-| oisd/big | 214,118 | <https://big.oisd.nl/> |
-| AdGuard DNS filter | 200,818（另含 11 条例外） | <https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt> |
-| Phishing Army | 149,742 | <https://phishing.army/download/phishing_army_blocklist_extended.txt> |
-| xndeye adblock_list | 136,741（另含 30 条例外） | <https://raw.githubusercontent.com/xndeye/adblock_list/refs/heads/release/dns.txt> |
-| ShadowWhisperer Tracking | 134,030 | <https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Tracking> |
+| natsuki | 226,338 | <https://raw.githubusercontent.com/Natsuki-Kaede/Natsuki-List/refs/heads/main/adguardhome.txt> |
+| AdRules | 226,083 | <https://raw.githubusercontent.com/Cats-Team/AdRules/main/dns.txt> |
+| adsethost | 217,823 | <https://raw.githubusercontent.com/rentianyu/Ad-set-hosts/master/adguard> |
+| oisd/big | 216,838 | <https://big.oisd.nl/> |
+| AdGuard DNS filter | 205,231（另含 11 条例外） | <https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt> |
+| Phishing Army | 150,101 | <https://phishing.army/download/phishing_army_blocklist_extended.txt> |
+| xndeye adblock_list | 135,340（另含 30 条例外） | <https://raw.githubusercontent.com/xndeye/adblock_list/refs/heads/release/dns.txt> |
+| ShadowWhisperer Tracking | 134,043 | <https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Tracking> |
 | GOODBYEADS | 121,639 | <https://raw.githubusercontent.com/8680/GOODBYEADS/master/data/rules/dns.txt> |
 | 1hosts | 102,238 | <https://raw.githubusercontent.com/badmojr/1Hosts/master/Lite/adblock.txt> |
-| anti-AD | 97,212（另含 106 条例外） | <https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-easylist.txt> |
-| ABP | 62,602（另含 26 条例外） | <https://raw.githubusercontent.com/damengzhu/abpmerge/refs/heads/main/abpmerge.txt> |
+| anti-AD | 95,605（另含 106 条例外） | <https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-easylist.txt> |
+| ABP | 62,952（另含 26 条例外） | <https://raw.githubusercontent.com/damengzhu/abpmerge/refs/heads/main/abpmerge.txt> |
 | ShadowWhisperer Malware | 27,141 | <https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Malware> |
 | 10007 | 14,128（另含 9 条例外） | <https://raw.githubusercontent.com/lingeringsound/10007_auto/master/adb.txt> |
 | 海哥 | 7,367 | <https://raw.githubusercontent.com/2771936993/HG/main/hg1.txt> |
 | smad | 4,938 | <https://raw.githubusercontent.com/2Gardon/SM-Ad-FuckU-hosts/refs/heads/master/SMAdHosts> |
 | 大萌主 | 4,519（另含 4 条例外） | <https://raw.githubusercontent.com/damengzhu/banad/main/jiekouAD.txt> |
-| HaGeZi Encrypted DNS | 3,085 | <https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/doh.txt> |
-| Malicious URL Blocklist | 2,537 | <https://adguardteam.github.io/HostlistsRegistry/assets/filter_11.txt> |
+| HaGeZi Encrypted DNS | 3,082 | <https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/doh.txt> |
+| Malicious URL Blocklist | 2,527 | <https://adguardteam.github.io/HostlistsRegistry/assets/filter_11.txt> |
 | home-dns-adblock | 1,010 | <https://raw.githubusercontent.com/abclq/home-dns-adblock/main/dist/adguard-dns-full.txt> |
 | 本地规则（你自己的名单） | 1,010 | <https://raw.githubusercontent.com/Logic769/Adguardhome-local-rules/main/blacklist.txt> |
 | 秋风的规则 | 977 | <https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt> |
@@ -237,24 +237,24 @@ https://gh-proxy.org/https://github.com/Logic769/AdguardHome-Rules/releases/late
 
 ### 实际拦截贡献（AdGuard Home 查询日志）
 
-> 统计生成：2026-12-14 15:30:11 (UTC+8)；统计窗口：2026-12-13 01:13:42 (UTC+8) ~ 2026-12-14 14:58:46 (UTC+8)（约 37.8 小时）；共 102,000 次查询，28,088 次被拦截（27.54%）。
+> 统计生成：2026-12-15 17:45:13 (UTC+8)；统计窗口：2026-12-13 01:13:42 (UTC+8) ~ 2026-12-15 17:16:56 (UTC+8)（约 64.0 小时）；共 161,000 次查询，49,294 次被拦截（30.62%）。
 > 数据来自我的 AdGuard Home 查询日志，只统计聚合命中来源，不包含具体查询内容；服务器每 15 分钟更新，本页随每次构建刷新。
 > 注：同一域名被多个上游同时收录时，实际拦截事件按来源数平均分摊（1/N）；「域名空间」规则以 `||父域^` 形式覆盖全部子域，无法对应单一上游源，单独统计。
 
 | 上游源 | 实际拦截事件 | 事件占比 | 命中唯一域名 | 规则条数 | 规则占比 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 海哥 | 4,024.11 | 14.33% | 131 | 7,312 | 0.21% |
-| 本地规则 | 2,823.97 | 10.05% | 47 | 1,006 | 0.03% |
-| ShadowWhisperer Tracking | 1,709.96 | 6.09% | 169 | 133,997 | 3.79% |
-| xndeye adblock_list | 1,648.36 | 5.87% | 258 | 136,502 | 3.86% |
-| 关圣去广告DNS | 1,423.48 | 5.07% | 298 | 627,880 | 17.76% |
-| 1hosts | 1,389.34 | 4.95% | 346 | 102,182 | 2.89% |
-| hagezi Pro | 1,259.11 | 4.48% | 242 | 233,597 | 6.61% |
-| AdBlock DNS Filters | 1,231.34 | 4.38% | 230 | 241,577 | 6.83% |
-| adsethost | 1,207.80 | 4.30% | 204 | 216,338 | 6.12% |
-| natsuki | 1,133.14 | 4.03% | 200 | 224,747 | 6.36% |
-| 其他 22 个源 | 10,145.39 | 36.12% | — | 1,609,723 | 45.56% |
-| 未映射（可能是自定义规则/新规则） | 92 | 0.33% | 2 | — | — |
+| 海哥 | 7,188.47 | 14.58% | 147 | 7,312 | 0.21% |
+| ShadowWhisperer Tracking | 3,986.48 | 8.09% | 271 | 134,003 | 3.79% |
+| 本地规则 | 3,621.27 | 7.35% | 71 | 1,006 | 0.03% |
+| xndeye adblock_list | 2,892.58 | 5.87% | 326 | 136,681 | 3.87% |
+| 1hosts | 2,507.71 | 5.09% | 499 | 102,182 | 2.89% |
+| 关圣去广告DNS | 2,478.12 | 5.03% | 378 | 628,045 | 17.77% |
+| hagezi Pro | 2,218.83 | 4.50% | 310 | 233,792 | 6.61% |
+| AdBlock DNS Filters | 2,160.31 | 4.38% | 288 | 241,577 | 6.83% |
+| adsethost | 2,090.52 | 4.24% | 254 | 216,338 | 6.12% |
+| anti-AD | 1,976.67 | 4.01% | 220 | 97,183 | 2.75% |
+| 其他 22 个源 | 18,076.03 | 36.68% | — | 1,736,578 | 49.16% |
+| 未映射（可能是自定义规则/新规则） | 97 | 0.20% | 2 | — | — |
 
 ---
 
@@ -308,10 +308,10 @@ https://gh-proxy.org/https://github.com/Logic769/AdguardHome-Rules/releases/late
 
 ### 6. 本次构建统计
 
-保留 3,778,220 条（其中带上下文修饰符但目标本身是广告域的 153 条），
-丢弃上下文规则 6,031 条，丢弃 badfilter 16 条，
-采纳全局例外 1,138 条，忽略不可信的上游例外 172 条，
-剔除无效域名 18,090 条。
+保留 3,797,126 条（其中带上下文修饰符但目标本身是广告域的 156 条），
+丢弃上下文规则 6,034 条，丢弃 badfilter 16 条，
+采纳全局例外 1,140 条，忽略不可信的上游例外 172 条，
+剔除无效域名 18,093 条。
 
 ---
 
@@ -350,6 +350,6 @@ AdGuard Home 的查询日志里 `Result.Rules` 会给出命中的规则来源，
 
 ---
 
-构建时间：2026-12-14 15:32:29 (UTC+8) · 项目作者：logic769 ·
+构建时间：2026-12-15 17:50:48 (UTC+8) · 项目作者：logic769 ·
 本 README 由 `documents/process_rules.py` 的 `update_readme()` 在每次构建时自动生成，
 请勿手工修改（会被下一次构建覆盖）。
