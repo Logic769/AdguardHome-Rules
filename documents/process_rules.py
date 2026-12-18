@@ -81,7 +81,8 @@ block_source_urls = {
     # 2026-11 新增 3 源（按用户指定并入，已排除 ppfeufer/StevenBlack、hululu1068；hululu1068 已按要求移出上游）
     "关圣去广告DNS": "https://raw.githubusercontent.com/guandasheng/adguardhome/main/rule/dns.txt",
     "home-dns-adblock": "https://raw.githubusercontent.com/abclq/home-dns-adblock/main/dist/adguard-dns-full.txt",
-    "Mullvad": "https://raw.githubusercontent.com/mullvad/dns-blocklists/main/output/doh/doh_adblock.txt",
+    # 2026-12-15 上游提交 8f070ee94 删除 output/doh/ 目录（Drop support for building DoH blocklists），改走 output/relay/
+    "Mullvad": "https://raw.githubusercontent.com/mullvad/dns-blocklists/main/output/relay/relay_adblock.txt",
     # 2026-11 新增：中国区 DNS 规则（日更、0BSD、纯 ABP 无自带白名单）
     #   实测与现有 30 源重叠 95.6%，净新增约 9.2k（多为现有父域的广告子域补充）
     "AdRules": "https://raw.githubusercontent.com/Cats-Team/AdRules/main/dns.txt",
