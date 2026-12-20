@@ -1,243 +1,235 @@
 {
   "available": true,
-  "generated_at": "2026-12-20T11:45:11Z",
+  "generated_at": "2026-12-20T17:00:06Z",
   "source": "AdGuard Home querylog",
   "window_start": "2026-12-19T16:50:35.504535Z",
-  "window_end": "2026-12-20T10:35:12.790999Z",
-  "window_hours": 17.74,
-  "total_queries": 31000,
-  "blocked_queries": 13493,
-  "blocked_pct": 43.53,
+  "window_end": "2026-12-20T16:22:09.940526Z",
+  "window_hours": 23.53,
+  "total_queries": 43000,
+  "blocked_queries": 19312,
+  "blocked_pct": 44.91,
   "filter_id": 1775567760,
   "source_map": {
-    "version": "20261220122345",
-    "rules": 940813,
-    "rule_links": 3570288,
-    "multi_source_rules": 570367
+    "version": "20261220195153",
+    "rules": 385982,
+    "rule_links": 1433100,
+    "multi_source_rules": 229550
   },
   "sources": [
     {
-      "name": "海哥",
-      "events": 1791.54,
-      "share": 13.28,
-      "unique_domains": 82,
-      "rules": 7463,
-      "rule_share": 0.21
-    },
-    {
       "name": "ShadowWhisperer Tracking",
-      "events": 1618.55,
-      "share": 12.0,
-      "unique_domains": 86,
-      "rules": 134254,
-      "rule_share": 3.76
-    },
-    {
-      "name": "xndeye adblock_list",
-      "events": 1080.53,
-      "share": 8.01,
-      "unique_domains": 192,
-      "rules": 136817,
-      "rule_share": 3.83
+      "events": 2010.74,
+      "share": 10.41,
+      "unique_domains": 53,
+      "rules": 46453,
+      "rule_share": 3.24
     },
     {
       "name": "本地规则",
-      "events": 762.42,
-      "share": 5.65,
-      "unique_domains": 39,
-      "rules": 1006,
+      "events": 1793.07,
+      "share": 9.28,
+      "unique_domains": 24,
+      "rules": 436,
       "rule_share": 0.03
     },
     {
-      "name": "关圣去广告DNS",
-      "events": 662.94,
-      "share": 4.91,
-      "unique_domains": 150,
-      "rules": 633793,
-      "rule_share": 17.75
+      "name": "海哥",
+      "events": 1396.83,
+      "share": 7.23,
+      "unique_domains": 42,
+      "rules": 3539,
+      "rule_share": 0.25
     },
     {
-      "name": "1hosts",
-      "events": 621.46,
-      "share": 4.61,
-      "unique_domains": 166,
-      "rules": 102182,
-      "rule_share": 2.86
-    },
-    {
-      "name": "GOODBYEADS",
-      "events": 553.07,
-      "share": 4.1,
-      "unique_domains": 75,
-      "rules": 121620,
-      "rule_share": 3.41
-    },
-    {
-      "name": "natsuki",
-      "events": 545.03,
-      "share": 4.04,
-      "unique_domains": 127,
-      "rules": 228730,
-      "rule_share": 6.41
-    },
-    {
-      "name": "AdBlock DNS Filters",
-      "events": 543.7,
-      "share": 4.03,
-      "unique_domains": 132,
-      "rules": 241577,
-      "rule_share": 6.77
-    },
-    {
-      "name": "hagezi Pro",
-      "events": 541.8,
-      "share": 4.02,
-      "unique_domains": 131,
-      "rules": 236379,
-      "rule_share": 6.62
-    },
-    {
-      "name": "AdRules",
-      "events": 513.69,
-      "share": 3.81,
-      "unique_domains": 99,
-      "rules": 227784,
-      "rule_share": 6.38
-    },
-    {
-      "name": "adsethost",
-      "events": 490.59,
-      "share": 3.64,
-      "unique_domains": 122,
-      "rules": 219824,
-      "rule_share": 6.16
-    },
-    {
-      "name": "anti-AD",
-      "events": 475.61,
-      "share": 3.52,
-      "unique_domains": 114,
-      "rules": 97249,
-      "rule_share": 2.72
-    },
-    {
-      "name": "oisd/big",
-      "events": 436.18,
-      "share": 3.23,
-      "unique_domains": 93,
-      "rules": 218536,
-      "rule_share": 6.12
-    },
-    {
-      "name": "AdGuard DNS filter",
-      "events": 410.54,
-      "share": 3.04,
-      "unique_domains": 81,
-      "rules": 206979,
-      "rule_share": 5.8
-    },
-    {
-      "name": "Mullvad",
-      "events": 406.91,
-      "share": 3.02,
-      "unique_domains": 80,
-      "rules": 235099,
-      "rule_share": 6.58
-    },
-    {
-      "name": "neodavhost",
-      "events": 392.49,
-      "share": 2.91,
-      "unique_domains": 88,
-      "rules": 248556,
-      "rule_share": 6.96
-    },
-    {
-      "name": "ABP",
-      "events": 382.91,
-      "share": 2.84,
-      "unique_domains": 68,
-      "rules": 62356,
-      "rule_share": 1.75
-    },
-    {
-      "name": "大萌主",
-      "events": 378.9,
-      "share": 2.81,
-      "unique_domains": 62,
-      "rules": 4510,
-      "rule_share": 0.13
+      "name": "xndeye adblock_list",
+      "events": 1167.65,
+      "share": 6.05,
+      "unique_domains": 158,
+      "rules": 66461,
+      "rule_share": 4.64
     },
     {
       "name": "困了想睡觉",
-      "events": 367.2,
-      "share": 2.72,
-      "unique_domains": 45,
-      "rules": 46,
+      "events": 606.77,
+      "share": 3.14,
+      "unique_domains": 56,
+      "rules": 18,
       "rule_share": 0.0
     },
     {
+      "name": "关圣去广告DNS",
+      "events": 317.29,
+      "share": 1.64,
+      "unique_domains": 95,
+      "rules": 259476,
+      "rule_share": 18.11
+    },
+    {
+      "name": "AdBlock DNS Filters",
+      "events": 302.58,
+      "share": 1.57,
+      "unique_domains": 92,
+      "rules": 92593,
+      "rule_share": 6.46
+    },
+    {
+      "name": "natsuki",
+      "events": 274.98,
+      "share": 1.42,
+      "unique_domains": 80,
+      "rules": 83546,
+      "rule_share": 5.83
+    },
+    {
+      "name": "AdRules",
+      "events": 254.24,
+      "share": 1.32,
+      "unique_domains": 71,
+      "rules": 83090,
+      "rule_share": 5.8
+    },
+    {
+      "name": "1hosts",
+      "events": 241.65,
+      "share": 1.25,
+      "unique_domains": 94,
+      "rules": 41613,
+      "rule_share": 2.9
+    },
+    {
+      "name": "adsethost",
+      "events": 238.23,
+      "share": 1.23,
+      "unique_domains": 85,
+      "rules": 79922,
+      "rule_share": 5.58
+    },
+    {
+      "name": "hagezi Pro",
+      "events": 231.45,
+      "share": 1.2,
+      "unique_domains": 84,
+      "rules": 108276,
+      "rule_share": 7.56
+    },
+    {
+      "name": "anti-AD",
+      "events": 224.82,
+      "share": 1.16,
+      "unique_domains": 78,
+      "rules": 39665,
+      "rule_share": 2.77
+    },
+    {
+      "name": "oisd/big",
+      "events": 181.05,
+      "share": 0.94,
+      "unique_domains": 60,
+      "rules": 91046,
+      "rule_share": 6.35
+    },
+    {
+      "name": "Mullvad",
+      "events": 174.97,
+      "share": 0.91,
+      "unique_domains": 64,
+      "rules": 90685,
+      "rule_share": 6.33
+    },
+    {
       "name": "smad",
-      "events": 172.36,
-      "share": 1.28,
-      "unique_domains": 58,
-      "rules": 4896,
-      "rule_share": 0.14
+      "events": 173.15,
+      "share": 0.9,
+      "unique_domains": 35,
+      "rules": 2259,
+      "rule_share": 0.16
+    },
+    {
+      "name": "AdGuard DNS filter",
+      "events": 168.79,
+      "share": 0.87,
+      "unique_domains": 57,
+      "rules": 74244,
+      "rule_share": 5.18
+    },
+    {
+      "name": "GOODBYEADS",
+      "events": 163.89,
+      "share": 0.85,
+      "unique_domains": 40,
+      "rules": 50766,
+      "rule_share": 3.54
+    },
+    {
+      "name": "neodavhost",
+      "events": 127.03,
+      "share": 0.66,
+      "unique_domains": 68,
+      "rules": 95626,
+      "rule_share": 6.67
+    },
+    {
+      "name": "ABP",
+      "events": 117.05,
+      "share": 0.61,
+      "unique_domains": 42,
+      "rules": 26480,
+      "rule_share": 1.85
+    },
+    {
+      "name": "大萌主",
+      "events": 115.88,
+      "share": 0.6,
+      "unique_domains": 39,
+      "rules": 1797,
+      "rule_share": 0.13
     },
     {
       "name": "逆向涉猎",
-      "events": 92.39,
-      "share": 0.68,
-      "unique_domains": 22,
-      "rules": 544,
+      "events": 107.12,
+      "share": 0.55,
+      "unique_domains": 17,
+      "rules": 242,
       "rule_share": 0.02
     },
     {
       "name": "home-dns-adblock",
-      "events": 68.87,
-      "share": 0.51,
-      "unique_domains": 18,
-      "rules": 1001,
+      "events": 97.39,
+      "share": 0.5,
+      "unique_domains": 13,
+      "rules": 462,
       "rule_share": 0.03
     },
     {
       "name": "秋风的规则",
-      "events": 68.47,
-      "share": 0.51,
-      "unique_domains": 18,
-      "rules": 970,
+      "events": 96.66,
+      "share": 0.5,
+      "unique_domains": 13,
+      "rules": 468,
       "rule_share": 0.03
     },
     {
       "name": "10007",
-      "events": 65.72,
-      "share": 0.49,
-      "unique_domains": 37,
-      "rules": 14272,
-      "rule_share": 0.4
+      "events": 76.04,
+      "share": 0.39,
+      "unique_domains": 21,
+      "rules": 7557,
+      "rule_share": 0.53
     },
     {
       "name": "HaGeZi Encrypted DNS",
-      "events": 38.36,
+      "events": 54.19,
       "share": 0.28,
       "unique_domains": 6,
-      "rules": 3046,
-      "rule_share": 0.09
+      "rules": 2237,
+      "rule_share": 0.16
     },
     {
-      "name": "ShadowWhisperer Malware",
-      "events": 4.0,
-      "share": 0.03,
-      "unique_domains": 1,
-      "rules": 27141,
-      "rule_share": 0.76
-    },
-    {
-      "name": "DD自用",
-      "events": 3.46,
-      "share": 0.03,
-      "unique_domains": 4,
-      "rules": 462,
+      "name": "域名空间（含全部子域）",
+      "events": 41.0,
+      "share": 0.21,
+      "unique_domains": 33,
+      "rules": 207,
       "rule_share": 0.01
     },
     {
@@ -245,7 +237,15 @@
       "events": 1.33,
       "share": 0.01,
       "unique_domains": 1,
-      "rules": 664,
+      "rules": 305,
+      "rule_share": 0.02
+    },
+    {
+      "name": "DD自用",
+      "events": 0.16,
+      "share": 0.0,
+      "unique_domains": 3,
+      "rules": 242,
       "rule_share": 0.02
     },
     {
@@ -253,27 +253,35 @@
       "events": 0.0,
       "share": 0.0,
       "unique_domains": 0,
-      "rules": 149622,
-      "rule_share": 4.19
+      "rules": 66769,
+      "rule_share": 4.66
+    },
+    {
+      "name": "ShadowWhisperer Malware",
+      "events": 0.0,
+      "share": 0.0,
+      "unique_domains": 0,
+      "rules": 15455,
+      "rule_share": 1.08
     },
     {
       "name": "Malicious URL Blocklist",
       "events": 0.0,
       "share": 0.0,
       "unique_domains": 0,
-      "rules": 2703,
+      "rules": 1164,
       "rule_share": 0.08
     },
     {
-      "name": "域名空间（含全部子域）",
+      "name": "hagezi",
       "events": 0.0,
       "share": 0.0,
       "unique_domains": 0,
-      "rules": 207,
-      "rule_share": 0.01
+      "rules": 1,
+      "rule_share": 0.0
     }
   ],
-  "unmapped_events": 2,
-  "unmapped_share": 0.01,
-  "unmapped_domains": 1
+  "unmapped_events": 8556,
+  "unmapped_share": 44.3,
+  "unmapped_domains": 140
 }
