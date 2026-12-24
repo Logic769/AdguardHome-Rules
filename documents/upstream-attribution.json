@@ -1,19 +1,19 @@
 {
   "available": true,
-  "generated_at": "2026-12-24T13:30:16Z",
+  "generated_at": "2026-12-24T22:30:18Z",
   "source": "AdGuard Home querylog",
   "window_start": "2026-12-19T16:50:35.504535Z",
-  "window_end": "2026-12-24T11:54:22.010157Z",
-  "window_hours": 115.06,
-  "total_queries": 171000,
+  "window_end": "2026-12-24T17:45:52.824755Z",
+  "window_hours": 120.92,
+  "total_queries": 178000,
   "blocked_queries": 84881,
-  "blocked_pct": 49.64,
+  "blocked_pct": 47.69,
   "filter_id": 1775567760,
   "source_map": {
-    "version": "20261224133256",
-    "rules": 939578,
-    "rule_links": 3579317,
-    "multi_source_rules": 567077
+    "version": "20261224213241",
+    "rules": 940434,
+    "rule_links": 3579998,
+    "multi_source_rules": 567044
   },
   "sources": [
     {
@@ -42,7 +42,7 @@
     },
     {
       "name": "关圣去广告DNS",
-      "events": 4455.33,
+      "events": 4457.33,
       "share": 5.25,
       "unique_domains": 389,
       "rules": 635363,
@@ -61,8 +61,8 @@
       "events": 3786.47,
       "share": 4.46,
       "unique_domains": 319,
-      "rules": 239864,
-      "rule_share": 6.7
+      "rules": 240528,
+      "rule_share": 6.72
     },
     {
       "name": "AdBlock DNS Filters",
@@ -93,7 +93,7 @@
       "events": 3473.67,
       "share": 4.09,
       "unique_domains": 288,
-      "rules": 229923,
+      "rules": 230012,
       "rule_share": 6.42
     },
     {
@@ -109,7 +109,7 @@
       "events": 3290.57,
       "share": 3.88,
       "unique_domains": 245,
-      "rules": 228965,
+      "rules": 229093,
       "rule_share": 6.4
     },
     {
@@ -117,8 +117,8 @@
       "events": 3101.3,
       "share": 3.65,
       "unique_domains": 208,
-      "rules": 218024,
-      "rule_share": 6.09
+      "rules": 217827,
+      "rule_share": 6.08
     },
     {
       "name": "Mullvad",
@@ -126,15 +126,15 @@
       "share": 3.53,
       "unique_domains": 181,
       "rules": 232145,
-      "rule_share": 6.49
+      "rule_share": 6.48
     },
     {
       "name": "AdGuard DNS filter",
       "events": 2994.92,
       "share": 3.53,
       "unique_domains": 163,
-      "rules": 208122,
-      "rule_share": 5.81
+      "rules": 208214,
+      "rule_share": 5.82
     },
     {
       "name": "GOODBYEADS",
@@ -221,7 +221,7 @@
       "events": 186.53,
       "share": 0.22,
       "unique_domains": 9,
-      "rules": 3074,
+      "rules": 3070,
       "rule_share": 0.09
     },
     {
@@ -249,20 +249,20 @@
       "rule_share": 0.02
     },
     {
-      "name": "Malicious URL Blocklist",
-      "events": 2.0,
-      "share": 0.0,
-      "unique_domains": 1,
-      "rules": 2892,
-      "rule_share": 0.08
-    },
-    {
       "name": "Phishing Army",
       "events": 0.0,
       "share": 0.0,
       "unique_domains": 0,
-      "rules": 148570,
+      "rules": 148463,
       "rule_share": 4.15
+    },
+    {
+      "name": "Malicious URL Blocklist",
+      "events": 0.0,
+      "share": 0.0,
+      "unique_domains": 0,
+      "rules": 2908,
+      "rule_share": 0.08
     },
     {
       "name": "域名空间（含全部子域）",
