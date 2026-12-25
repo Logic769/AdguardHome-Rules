@@ -1,19 +1,19 @@
 {
   "available": true,
-  "generated_at": "2026-12-25T05:15:16Z",
+  "generated_at": "2026-12-25T22:30:17Z",
   "source": "AdGuard Home querylog",
   "window_start": "2026-12-19T16:50:35.504535Z",
-  "window_end": "2026-12-25T04:47:36.868918Z",
-  "window_hours": 131.95,
-  "total_queries": 185000,
+  "window_end": "2026-12-25T17:45:00.706048Z",
+  "window_hours": 144.91,
+  "total_queries": 200000,
   "blocked_queries": 84881,
-  "blocked_pct": 45.88,
+  "blocked_pct": 42.44,
   "filter_id": 1775567760,
   "source_map": {
-    "version": "20261225063816",
-    "rules": 939762,
-    "rule_links": 3580456,
-    "multi_source_rules": 568102
+    "version": "20261225131910",
+    "rules": 939947,
+    "rule_links": 3581430,
+    "multi_source_rules": 568013
   },
   "sources": [
     {
@@ -37,15 +37,15 @@
       "events": 5914.73,
       "share": 6.97,
       "unique_domains": 418,
-      "rules": 137282,
-      "rule_share": 3.83
+      "rules": 137416,
+      "rule_share": 3.84
     },
     {
       "name": "关圣去广告DNS",
       "events": 4453.32,
       "share": 5.25,
       "unique_domains": 388,
-      "rules": 634999,
+      "rules": 635170,
       "rule_share": 17.74
     },
     {
@@ -62,7 +62,7 @@
       "share": 4.46,
       "unique_domains": 319,
       "rules": 240840,
-      "rule_share": 6.73
+      "rule_share": 6.72
     },
     {
       "name": "AdBlock DNS Filters",
@@ -93,8 +93,8 @@
       "events": 3473.57,
       "share": 4.09,
       "unique_domains": 288,
-      "rules": 230012,
-      "rule_share": 6.42
+      "rules": 230288,
+      "rule_share": 6.43
     },
     {
       "name": "anti-AD",
@@ -109,7 +109,7 @@
       "events": 3290.47,
       "share": 3.88,
       "unique_domains": 245,
-      "rules": 229241,
+      "rules": 229332,
       "rule_share": 6.4
     },
     {
@@ -117,7 +117,7 @@
       "events": 3101.38,
       "share": 3.65,
       "unique_domains": 208,
-      "rules": 217955,
+      "rules": 217973,
       "rule_share": 6.09
     },
     {
@@ -133,7 +133,7 @@
       "events": 2994.92,
       "share": 3.53,
       "unique_domains": 163,
-      "rules": 208400,
+      "rules": 208494,
       "rule_share": 5.82
     },
     {
@@ -157,7 +157,7 @@
       "events": 2773.43,
       "share": 3.27,
       "unique_domains": 138,
-      "rules": 63594,
+      "rules": 63821,
       "rule_share": 1.78
     },
     {
@@ -253,7 +253,7 @@
       "events": 0.0,
       "share": 0.0,
       "unique_domains": 0,
-      "rules": 147993,
+      "rules": 147956,
       "rule_share": 4.13
     },
     {
