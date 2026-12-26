@@ -1,19 +1,19 @@
 {
   "available": true,
-  "generated_at": "2026-12-25T22:30:17Z",
+  "generated_at": "2026-12-26T06:45:16Z",
   "source": "AdGuard Home querylog",
   "window_start": "2026-12-19T16:50:35.504535Z",
-  "window_end": "2026-12-25T17:45:00.706048Z",
-  "window_hours": 144.91,
-  "total_queries": 200000,
+  "window_end": "2026-12-26T04:38:43.484202Z",
+  "window_hours": 155.8,
+  "total_queries": 207000,
   "blocked_queries": 84881,
-  "blocked_pct": 42.44,
+  "blocked_pct": 41.01,
   "filter_id": 1775567760,
   "source_map": {
-    "version": "20261225131910",
-    "rules": 939947,
-    "rule_links": 3581430,
-    "multi_source_rules": 568013
+    "version": "20261226063900",
+    "rules": 939883,
+    "rule_links": 3579951,
+    "multi_source_rules": 568405
   },
   "sources": [
     {
@@ -34,19 +34,19 @@
     },
     {
       "name": "xndeye adblock_list",
-      "events": 5914.73,
+      "events": 5916.06,
       "share": 6.97,
-      "unique_domains": 418,
-      "rules": 137416,
-      "rule_share": 3.84
+      "unique_domains": 419,
+      "rules": 137261,
+      "rule_share": 3.83
     },
     {
       "name": "关圣去广告DNS",
-      "events": 4453.32,
+      "events": 4454.65,
       "share": 5.25,
-      "unique_domains": 388,
-      "rules": 635170,
-      "rule_share": 17.74
+      "unique_domains": 389,
+      "rules": 634881,
+      "rule_share": 17.73
     },
     {
       "name": "1hosts",
@@ -58,10 +58,10 @@
     },
     {
       "name": "hagezi Pro",
-      "events": 3786.45,
+      "events": 3787.78,
       "share": 4.46,
-      "unique_domains": 319,
-      "rules": 240840,
+      "unique_domains": 320,
+      "rules": 240636,
       "rule_share": 6.72
     },
     {
@@ -93,8 +93,8 @@
       "events": 3473.57,
       "share": 4.09,
       "unique_domains": 288,
-      "rules": 230288,
-      "rule_share": 6.43
+      "rules": 230378,
+      "rule_share": 6.44
     },
     {
       "name": "anti-AD",
@@ -109,7 +109,7 @@
       "events": 3290.47,
       "share": 3.88,
       "unique_domains": 245,
-      "rules": 229332,
+      "rules": 229098,
       "rule_share": 6.4
     },
     {
@@ -117,7 +117,7 @@
       "events": 3101.38,
       "share": 3.65,
       "unique_domains": 208,
-      "rules": 217973,
+      "rules": 218136,
       "rule_share": 6.09
     },
     {
@@ -133,8 +133,8 @@
       "events": 2994.92,
       "share": 3.53,
       "unique_domains": 163,
-      "rules": 208494,
-      "rule_share": 5.82
+      "rules": 207986,
+      "rule_share": 5.81
     },
     {
       "name": "GOODBYEADS",
@@ -149,7 +149,7 @@
       "events": 2810.85,
       "share": 3.31,
       "unique_domains": 193,
-      "rules": 249262,
+      "rules": 249122,
       "rule_share": 6.96
     },
     {
@@ -157,8 +157,8 @@
       "events": 2773.43,
       "share": 3.27,
       "unique_domains": 138,
-      "rules": 63821,
-      "rule_share": 1.78
+      "rules": 63946,
+      "rule_share": 1.79
     },
     {
       "name": "大萌主",
@@ -221,7 +221,7 @@
       "events": 186.53,
       "share": 0.22,
       "unique_domains": 9,
-      "rules": 3070,
+      "rules": 3065,
       "rule_share": 0.09
     },
     {
@@ -253,15 +253,15 @@
       "events": 0.0,
       "share": 0.0,
       "unique_domains": 0,
-      "rules": 147956,
-      "rule_share": 4.13
+      "rules": 147649,
+      "rule_share": 4.12
     },
     {
       "name": "Malicious URL Blocklist",
       "events": 0.0,
       "share": 0.0,
       "unique_domains": 0,
-      "rules": 2908,
+      "rules": 2893,
       "rule_share": 0.08
     },
     {
@@ -273,7 +273,7 @@
       "rule_share": 0.01
     }
   ],
-  "unmapped_events": 24,
-  "unmapped_share": 0.03,
-  "unmapped_domains": 3
+  "unmapped_events": 20,
+  "unmapped_share": 0.02,
+  "unmapped_domains": 2
 }
