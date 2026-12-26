@@ -1,6 +1,7 @@
 import requests
 import datetime
 import os
+import random
 import re
 import sys
 import time
@@ -391,6 +392,14 @@ SOURCE_STATS: list = []
 # 抓取失败的源（任何一个源失败都会让构建失败，避免"静默少一个源"）
 FAILED_SOURCES: list = []
 
+# 抓取重试：raw.githubusercontent.com 偶发 503 Backend.max_conn reached（服务端连接数
+# 达到上限的提示），通常稍等就会恢复。2026-12-25 与 12-26 的两次运行都在原退避窗口内
+# 连续 3 次 503 后失败。现改为最多 5 次、指数退避 + 随机抖动，并参考响应里的
+# Retry-After；仍失败照旧让构建失败（不发布残缺名单）。
+DOWNLOAD_ATTEMPTS = 5
+DOWNLOAD_BACKOFF_BASE_SECONDS = 5
+DOWNLOAD_BACKOFF_MAX_SECONDS = 120
+
 
 def load_public_suffixes() -> set:
     """拉取公共后缀列表；失败则用内置兜底集合。"""
@@ -613,33 +622,68 @@ def parse_line(line: str, source: str = "") -> Optional[ParsedRule]:
                       modifiers=modifiers, original_line=line, source=source)
 
 
+def _download_retry_delay(attempt: int,
+                          error: requests.exceptions.RequestException) -> float:
+    """第 attempt 次失败后等多少秒：指数退避 + 随机抖动，并参考 Retry-After。"""
+    delay = min(DOWNLOAD_BACKOFF_BASE_SECONDS * (2 ** (attempt - 1)),
+                DOWNLOAD_BACKOFF_MAX_SECONDS)
+    response = getattr(error, "response", None)
+    retry_after = response.headers.get("Retry-After") if response is not None else None
+    if retry_after:
+        try:
+            delay = max(delay, min(int(retry_after), DOWNLOAD_BACKOFF_MAX_SECONDS))
+        except ValueError:
+            pass
+    return delay + random.uniform(0, 2)
+
+
+def _is_retryable_download_error(error: requests.exceptions.RequestException) -> bool:
+    """网络错误以及 429/5xx 等瞬态 HTTP 错误可重试；404 这类 4xx 直接放弃。"""
+    status = getattr(getattr(error, "response", None), "status_code", None)
+    if status is None:
+        return True
+    return status >= 500 or status in (403, 408, 425, 429)
+
+
+def _decode_rule_response(resp) -> str:
+    # 规则文件全部是 UTF-8；不显式指定时 requests 会按响应头猜，
+    # 缺 charset 时可能落到 ISO-8859-1，把中文注释变成乱码
+    resp.encoding = resp.encoding or "utf-8"
+    if resp.encoding.lower() in ("iso-8859-1", "latin-1"):
+        resp.encoding = "utf-8"
+    return resp.text
+
+
 def download_file(url: str, friendly_name: str) -> Optional[str]:
-    """下载规则源；失败会重试 3 次并记入 FAILED_SOURCES（主流程据此让构建失败）。
+    """下载规则源；失败会重试并记入 FAILED_SOURCES（主流程据此让构建失败）。
 
     以前这里失败只打印一行，主流程继续把「少了整个源」的结果当成功发布——
     上游偶发 429/503 会静默造成名单缩水且没有任何告警。
+
+    重试策略：最多尝试 DOWNLOAD_ATTEMPTS 次（指数退避 + 抖动，尊重 Retry-After）；
+    仍失败则记入 FAILED_SOURCES，主流程据此失败退出。
     """
     headers = {
         "User-Agent": "Mozilla/5.0 (GitHub Actions; +https://github.com)",
         "Accept": "*/*",
     }
     last_err = None
-    for attempt in range(1, 4):
+    attempt = 0
+    for attempt in range(1, DOWNLOAD_ATTEMPTS + 1):
         try:
             print(f"  正在下载: {friendly_name}" + (f"（第 {attempt} 次）" if attempt > 1 else ""))
             resp = requests.get(url, headers=headers, timeout=60)
             resp.raise_for_status()
-            # 规则文件全部是 UTF-8；不显式指定时 requests 会按响应头猜，
-            # 缺 charset 时可能落到 ISO-8859-1，把中文注释变成乱码
-            resp.encoding = resp.encoding or "utf-8"
-            if resp.encoding.lower() in ("iso-8859-1", "latin-1"):
-                resp.encoding = "utf-8"
-            return resp.text
+            return _decode_rule_response(resp)
         except requests.exceptions.RequestException as e:
             last_err = e
-            if attempt < 3:
-                time.sleep(3 * attempt)
-    print(f"  !! 下载失败(已重试 3 次): {friendly_name} {url} 错误: {last_err}")
+            if attempt >= DOWNLOAD_ATTEMPTS or not _is_retryable_download_error(e):
+                break
+            delay = _download_retry_delay(attempt, e)
+            print(f"    下载出错: {e}；等待 {delay:.1f}s 后重试")
+            time.sleep(delay)
+
+    print(f"  !! 下载失败(已尝试 {attempt} 次): {friendly_name} {url} 错误: {last_err}")
     if friendly_name not in FAILED_SOURCES:
         FAILED_SOURCES.append(friendly_name)
     return None
@@ -1150,8 +1194,9 @@ https://gh-proxy.org/{block_url}
 
 ### 5. 抓取与构建的可靠性
 
-- 每个源失败会重试 3 次（退避 3s/6s），**仍失败则构建失败、不发布新版**——
-  宁可停更一次，也不发布「悄悄少了一个源」的残缺名单；
+- 每个源失败会最多尝试 5 次：失败后依次等待约 5/10/20/40 秒（指数退避 + 随机
+  抖动，并参考 Retry-After）；**仍失败则构建失败、不发布新版**——宁可停更一次，
+  也不发布「悄悄少了一个源」的残缺名单；
 - 同一份名单被配成两个源时按源文件去重，避免「多源共识」判定被重复计数放大；
 - 中文域名（IDN）按 IDNA 转成 punycode 再输出；
 - **行内注释会被剥离**：`||example.com^$important  # 说明` 只取规则本身。不剥离的话
@@ -1335,7 +1380,8 @@ def main():
 
     if FAILED_SOURCES:
         print("\n" + "!" * 60)
-        print(f"构建失败：以下 {len(FAILED_SOURCES)} 个上游源抓取失败（已重试 3 次）："
+        print(f"构建失败：以下 {len(FAILED_SOURCES)} 个上游源抓取失败"
+              f"（每个最多尝试 {DOWNLOAD_ATTEMPTS} 次）："
               f"{FAILED_SOURCES}")
         print("宁可不出新版，也不发布一份「悄悄少了几个源」的名单。")
         print("!" * 60)
