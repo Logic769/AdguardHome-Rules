@@ -1,19 +1,19 @@
 {
   "available": true,
-  "generated_at": "2026-12-26T06:45:16Z",
+  "generated_at": "2026-12-26T12:30:17Z",
   "source": "AdGuard Home querylog",
   "window_start": "2026-12-19T16:50:35.504535Z",
-  "window_end": "2026-12-26T04:38:43.484202Z",
-  "window_hours": 155.8,
-  "total_queries": 207000,
+  "window_end": "2026-12-26T12:04:58.140516Z",
+  "window_hours": 163.24,
+  "total_queries": 214000,
   "blocked_queries": 84881,
-  "blocked_pct": 41.01,
+  "blocked_pct": 39.66,
   "filter_id": 1775567760,
   "source_map": {
-    "version": "20261226063900",
-    "rules": 939883,
-    "rule_links": 3579951,
-    "multi_source_rules": 568405
+    "version": "20261226145903",
+    "rules": 940491,
+    "rule_links": 3582035,
+    "multi_source_rules": 568635
   },
   "sources": [
     {
@@ -37,15 +37,15 @@
       "events": 5916.06,
       "share": 6.97,
       "unique_domains": 419,
-      "rules": 137261,
-      "rule_share": 3.83
+      "rules": 137407,
+      "rule_share": 3.84
     },
     {
       "name": "关圣去广告DNS",
       "events": 4454.65,
       "share": 5.25,
       "unique_domains": 389,
-      "rules": 634881,
+      "rules": 635058,
       "rule_share": 17.73
     },
     {
@@ -61,8 +61,8 @@
       "events": 3787.78,
       "share": 4.46,
       "unique_domains": 320,
-      "rules": 240636,
-      "rule_share": 6.72
+      "rules": 240969,
+      "rule_share": 6.73
     },
     {
       "name": "AdBlock DNS Filters",
@@ -70,7 +70,7 @@
       "share": 4.36,
       "unique_domains": 300,
       "rules": 241577,
-      "rule_share": 6.75
+      "rule_share": 6.74
     },
     {
       "name": "本地规则",
@@ -93,23 +93,23 @@
       "events": 3473.57,
       "share": 4.09,
       "unique_domains": 288,
-      "rules": 230378,
-      "rule_share": 6.44
+      "rules": 230144,
+      "rule_share": 6.42
     },
     {
       "name": "anti-AD",
       "events": 3413.78,
       "share": 4.02,
       "unique_domains": 245,
-      "rules": 98224,
-      "rule_share": 2.74
+      "rules": 99070,
+      "rule_share": 2.77
     },
     {
       "name": "AdRules",
       "events": 3290.47,
       "share": 3.88,
       "unique_domains": 245,
-      "rules": 229098,
+      "rules": 229194,
       "rule_share": 6.4
     },
     {
@@ -117,8 +117,8 @@
       "events": 3101.38,
       "share": 3.65,
       "unique_domains": 208,
-      "rules": 218136,
-      "rule_share": 6.09
+      "rules": 218392,
+      "rule_share": 6.1
     },
     {
       "name": "Mullvad",
@@ -133,7 +133,7 @@
       "events": 2994.92,
       "share": 3.53,
       "unique_domains": 163,
-      "rules": 207986,
+      "rules": 208119,
       "rule_share": 5.81
     },
     {
@@ -150,14 +150,14 @@
       "share": 3.31,
       "unique_domains": 193,
       "rules": 249122,
-      "rule_share": 6.96
+      "rule_share": 6.95
     },
     {
       "name": "ABP",
       "events": 2773.43,
       "share": 3.27,
       "unique_domains": 138,
-      "rules": 63946,
+      "rules": 64179,
       "rule_share": 1.79
     },
     {
@@ -197,7 +197,7 @@
       "events": 460.44,
       "share": 0.54,
       "unique_domains": 54,
-      "rules": 970,
+      "rules": 984,
       "rule_share": 0.03
     },
     {
@@ -221,7 +221,7 @@
       "events": 186.53,
       "share": 0.22,
       "unique_domains": 9,
-      "rules": 3065,
+      "rules": 3063,
       "rule_share": 0.09
     },
     {
@@ -253,7 +253,7 @@
       "events": 0.0,
       "share": 0.0,
       "unique_domains": 0,
-      "rules": 147649,
+      "rules": 147618,
       "rule_share": 4.12
     },
     {
@@ -261,7 +261,7 @@
       "events": 0.0,
       "share": 0.0,
       "unique_domains": 0,
-      "rules": 2893,
+      "rules": 3010,
       "rule_share": 0.08
     },
     {
