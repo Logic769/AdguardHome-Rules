@@ -395,7 +395,7 @@ FAILED_SOURCES: list = []
 # 抓取重试：raw.githubusercontent.com 偶发 503 Backend.max_conn reached（服务端连接数
 # 达到上限的提示），通常稍等就会恢复。2026-12-25 与 12-26 的两次运行都在原退避窗口内
 # 连续 3 次 503 后失败。现改为最多 5 次、指数退避 + 随机抖动，并参考响应里的
-# Retry-After；仍失败照旧让构建失败（不发布残缺名单）。
+# Retry-After；全部失败再用 GitHub contents API 兜底，仍失败照旧让构建失败（不发布残缺名单）。
 DOWNLOAD_ATTEMPTS = 5
 DOWNLOAD_BACKOFF_BASE_SECONDS = 5
 DOWNLOAD_BACKOFF_MAX_SECONDS = 120
@@ -654,14 +654,78 @@ def _decode_rule_response(resp) -> str:
     return resp.text
 
 
+def _github_contents_api_url(raw_url: str) -> Optional[str]:
+    """把 raw.githubusercontent.com 源地址转成 GitHub contents API 地址。
+
+    仅用于 raw CDN 503 时的兜底；只支持本脚本 block_source_urls 的两种写法：
+        /{owner}/{repo}/{ref}/{path}
+        /{owner}/{repo}/refs/heads/{ref}/{path}
+    """
+    prefix = "https://raw.githubusercontent.com/"
+    if not raw_url.startswith(prefix):
+        return None
+    bits = raw_url[len(prefix):].split("/", 2)
+    if len(bits) != 3:
+        return None
+    owner, repo, rest = bits
+    if rest.startswith("refs/heads/"):
+        rest = rest[len("refs/heads/"):]
+    if "/" not in rest:
+        return None
+    ref, path = rest.split("/", 1)
+    return (f"https://api.github.com/repos/{owner}/{repo}/contents/"
+            f"{path}?ref={ref}")
+
+
+def _download_via_github_contents_api(url: str, friendly_name: str):
+    """raw 重试耗尽后的兜底：走 GitHub contents API（raw 媒体类型）。
+
+    先带 GITHUB_TOKEN 试一次（Actions 内置 token；公开仓库只读）；无论它是
+    HTTP 非 200 还是网络异常，都再用全新的匿名 headers 试一次（绝不复用带
+    Authorization 的 dict）。只有 200 且正文非空才算成功。返回 (文本或 None, 状态摘要)。
+    """
+    api_url = _github_contents_api_url(url)
+    if not api_url:
+        return None, ""
+    base_headers = {
+        "User-Agent": "Mozilla/5.0 (GitHub Actions; +https://github.com)",
+        "Accept": "application/vnd.github.raw",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    github_token = os.environ.get("GITHUB_TOKEN")
+    tries = []
+    if github_token:
+        tries.append(("GITHUB_TOKEN", dict(base_headers,
+                      Authorization=f"Bearer {github_token}")))
+    tries.append(("匿名", dict(base_headers)))
+    outcomes = []
+    for label, headers in tries:
+        try:
+            print(f"  raw 失败，改用 GitHub contents API 兜底（{label}）: {friendly_name}")
+            resp = requests.get(api_url, headers=headers, timeout=120)
+            outcomes.append(f"{label}=HTTP {resp.status_code}")
+            print(f"    HTTP {resp.status_code} ({len(resp.content)} bytes)")
+            if resp.status_code == 200:
+                text = _decode_rule_response(resp)
+                if text.strip():
+                    print(f"    GitHub contents API 成功，正文 {len(text)} 字符")
+                    return text, ", ".join(outcomes)
+                print("    HTTP 200 但正文为空，按失败处理，继续下一条通路")
+        except requests.exceptions.RequestException as e:
+            outcomes.append(f"{label}={type(e).__name__}")
+            print(f"    GitHub contents API 出错（{type(e).__name__}）: {e}")
+    return None, ", ".join(outcomes)
+
+
 def download_file(url: str, friendly_name: str) -> Optional[str]:
     """下载规则源；失败会重试并记入 FAILED_SOURCES（主流程据此让构建失败）。
 
     以前这里失败只打印一行，主流程继续把「少了整个源」的结果当成功发布——
     上游偶发 429/503 会静默造成名单缩水且没有任何告警。
 
-    重试策略：最多尝试 DOWNLOAD_ATTEMPTS 次（指数退避 + 抖动，尊重 Retry-After）；
-    仍失败则记入 FAILED_SOURCES，主流程据此失败退出。
+    重试策略：最多尝试 DOWNLOAD_ATTEMPTS 次（指数退避 + 抖动，尊重 Retry-After）。
+    仍失败则用 GitHub contents API 兜底（先带 GITHUB_TOKEN，再匿名）；
+    都失败才记入 FAILED_SOURCES，主流程据此失败退出。HTTP 200 但正文为空不算成功。
     """
     headers = {
         "User-Agent": "Mozilla/5.0 (GitHub Actions; +https://github.com)",
@@ -674,16 +738,28 @@ def download_file(url: str, friendly_name: str) -> Optional[str]:
             print(f"  正在下载: {friendly_name}" + (f"（第 {attempt} 次）" if attempt > 1 else ""))
             resp = requests.get(url, headers=headers, timeout=60)
             resp.raise_for_status()
-            return _decode_rule_response(resp)
+            text = _decode_rule_response(resp)
+            if text.strip():
+                return text
+            last_err = ValueError(f"HTTP {resp.status_code} 但正文为空")
+            print("    响应正文为空，按下载失败处理")
         except requests.exceptions.RequestException as e:
             last_err = e
-            if attempt >= DOWNLOAD_ATTEMPTS or not _is_retryable_download_error(e):
-                break
-            delay = _download_retry_delay(attempt, e)
-            print(f"    下载出错: {e}；等待 {delay:.1f}s 后重试")
-            time.sleep(delay)
+        if attempt >= DOWNLOAD_ATTEMPTS or not _is_retryable_download_error(last_err):
+            break
+        delay = _download_retry_delay(attempt, last_err)
+        print(f"    下载出错: {last_err}；等待 {delay:.1f}s 后重试")
+        time.sleep(delay)
 
-    print(f"  !! 下载失败(已尝试 {attempt} 次): {friendly_name} {url} 错误: {last_err}")
+    # 404 之类的永久性 4xx 不做 API 兜底（同 URL 换 API 也找不到）
+    api_summary = ""
+    if _is_retryable_download_error(last_err):
+        api_text, api_summary = _download_via_github_contents_api(url, friendly_name)
+        if api_text is not None:
+            return api_text
+
+    detail = f"；API 兜底: {api_summary}" if api_summary else ""
+    print(f"  !! 下载失败(已尝试 {attempt} 次): {friendly_name} {url} 错误: {last_err}{detail}")
     if friendly_name not in FAILED_SOURCES:
         FAILED_SOURCES.append(friendly_name)
     return None
@@ -1194,9 +1270,10 @@ https://gh-proxy.org/{block_url}
 
 ### 5. 抓取与构建的可靠性
 
-- 每个源失败会最多尝试 5 次：失败后依次等待约 5/10/20/40 秒（指数退避 + 随机
-  抖动，并参考 Retry-After）；**仍失败则构建失败、不发布新版**——宁可停更一次，
-  也不发布「悄悄少了一个源」的残缺名单；
+- 每个源最多尝试 5 次下载：失败后依次等待约 5/10/20/40 秒（指数退避 +
+  随机抖动，并参考 Retry-After）；仍失败时，对 raw.githubusercontent.com 源
+  再用 GitHub contents API 兜底（先带 GITHUB_TOKEN，失败再匿名）；**都失败
+  则构建失败、不发布新版**——宁可停更一次，也不发布「悄悄少了一个源」的残缺名单；
 - 同一份名单被配成两个源时按源文件去重，避免「多源共识」判定被重复计数放大；
 - 中文域名（IDN）按 IDNA 转成 punycode 再输出；
 - **行内注释会被剥离**：`||example.com^$important  # 说明` 只取规则本身。不剥离的话
@@ -1381,7 +1458,7 @@ def main():
     if FAILED_SOURCES:
         print("\n" + "!" * 60)
         print(f"构建失败：以下 {len(FAILED_SOURCES)} 个上游源抓取失败"
-              f"（每个最多尝试 {DOWNLOAD_ATTEMPTS} 次）："
+              f"（raw 最多尝试 {DOWNLOAD_ATTEMPTS} 次，另含 GitHub contents API 兜底）："
               f"{FAILED_SOURCES}")
         print("宁可不出新版，也不发布一份「悄悄少了几个源」的名单。")
         print("!" * 60)

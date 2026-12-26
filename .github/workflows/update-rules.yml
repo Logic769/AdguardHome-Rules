@@ -41,6 +41,7 @@ jobs:
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_REF_NAME: main
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OUTPUT_BLOCK_FILENAME: Black.txt
           OUTPUT_WHITE_FILENAME: White.txt
           OUTPUT_CONFLICT_FILENAME: Conflict.txt
